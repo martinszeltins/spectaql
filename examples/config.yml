@@ -1,0 +1,64 @@
+spectaql:
+  logoFile: ./test/fixtures/logo.png
+  faviconFile: ./test/fixtures/favicon.png
+  displayAllServers: true
+
+introspection:
+  removeTrailingPeriodFromDescriptions: false
+  schemaFile: ./examples/data/schema.gql
+  metadataFile: ./examples/data/metadata.json
+  dynamicExamplesProcessingModule: ./examples/customizations/examples
+  queryNameStrategy: capitalizeFirst
+  fieldExpansionDepth: 2
+
+  spectaqlDirective:
+    enable: true
+
+extensions:
+  graphqlScalarExamples: true
+
+info:
+  title: GraphQL API Reference
+  description: Welcome to the party!
+  termsOfService: https://www.example.com/terms
+  contact:
+    name: API Support
+    url: http://www.example.com/support
+    email: support@example.com
+  license:
+    name: Apache 2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0.html
+  x-introItems:
+    - title: Important thing 1
+      description: Some important stuff we wanted you to know. Supports `markdown`
+    - title: Important thing 1 HELLO
+      description: >
+        # Prerequisites
+
+        # GraphQL
+
+        3RPMS® API is based on GraphQL.
+
+        Visit <a href="https://graphql.org/" target="_blank">https://graphql.org/</a> to learn more about the protocol.
+
+        ## GraphQL basics and tips
+
+        Although there is a lot more about GraphQL, we hereby list the very basics you should bear in mind when starting the integration.
+
+        ### Make use of `Postman`
+
+        * When it comes to [Postman](https://www.postman.com/) itself, we encourage you to install [Postman Canary](https://www.postman.com/downloads/canary/) instead of the stable version. Canary is a lot less memory-consuming and faster. All functions you will need to use with our [Postman collections](/integration-knowledgebase/en/graphql-api/examples/) work without any problems.
+        * We provide [Postman collections](/integration-knowledgebase/en/graphql-api/examples/) of example requests as the starting point and highly encourage you to download them, explore and execute them before getting to the actual implementation.
+        * Use the `Code (< / >)` feature of Postman to get the representation of the actual underlying query in different forms, eg. `cURL`, `HTTP`, `NodeJs Axios`, `PHP cURL`, etc.
+
+
+servers:
+  - url: https://staging.example.com/graphql
+    description: Staging
+  - url: https://example.com/graphql
+    description: Production
+    production: true
+    headers:
+      - name: Authorization
+        example: Bearer <YOUR_TOKEN_HERE>
+        comment: Your foo from bar
